@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Smart Canteen App</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+    body {
+      background: #f5f5f5;
+      color: #222;
+    }
+    header {
+      background: #1e88e5;
+      color: #fff;
+      padding: 15px;
+      text-align: center;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px;
+      background: #e3f2fd;
+      flex-wrap: wrap;
+    }
+    nav button {
+      padding: 8px 12px;
+      border: none;
+      background: #1e88e5;
+      color: #fff;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    nav button:hover {
+      background: #1565c0;
+    }
+    main {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 15px;
+      background: #fff;
+      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .page {
+      display: none;
+    }
+    .page.active {
+      display: block;
+    }
+    h2 {
+      margin-bottom: 15px;
+      color: #1e88e5;
+    }
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 15px;
+    }
+    .food-card {
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 10px;
+      text-align: center;
+    }
+    .food-card img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 4px;
+      background: #eee;
+    }
+    .food-card h3 {
+      font-size: 16px;
+      margin: 8px 0 4px;
+    }
+    .food-card p {
+      font-size: 14px;
+      color: #555;
+    }
+    .food-card button {
+      margin-top: 8px;
+      padding: 6px 10px;
+      border: none;
+      background: #43a047;
+      color: #fff;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .food-card button:hover {
+      background: #2e7d32;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+    }
+    table, th, td {
+      border: 1px solid #ddd;
+    }
+    th, td {
+      padding: 8px;
+      text-align: left;
+    }
+    th {
+      background: #e3f2fd;
+    }
+    form {
+      display: grid;
+      gap: 12px;
+      max-width: 500px;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 4px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+      flex-wrap: wrap;
+    }
+    .actions button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      background: #1e88e5;
+      color: #fff;
+    }
+    .actions button.secondary {
+      background: #757575;
+    }
+    .actions button.success {
+      background: #43a047;
+    }
+    .order-summary {
+      background: #f9f9f9;
+      padding: 10px;
+      border-radius: 4px;
+      border: 1px solid #ddd;
+    }
+    .status-box {
+      background: #e8f5e9;
+      border: 1px solid #c8e6c9;
+      padding: 15px;
+      border-radius: 6px;
+      text-align: center;
+    }
+    .status-steps {
+      margin-top: 15px;
+      text-align: left;
+    }
+    .status-steps ol {
+      padding-left: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Smart Canteen App</h1>
+</header>
+
+<nav>
+  <button onclick="showPage('page1')">1. Order</button>
+  <button onclick="showPage('page2')">2. Food Order</button>
+  <button onclick="showPage('page3')">3. Customer Details</button>
+  <button onclick="showPage('page4')">4. Confirm Order</button>
+  <button onclick="showPage('page5')">5. Tracking</button>
+</nav>
+
+<main>
+
+  <!-- Page 1: Order (Menu) -->
+  <section id="page1" class="page active">
+    <h2>Order – Select Food Items</h2>
+    <p>Select items you want to order from the menu below.</p>
+
+    <div class="food-grid">
+      <div class="food-card">
+        <img src="https://via.placeholder.com/200x120?text=Idli" alt="Idli" />
+        <h3>Idli</h3>
+        <p>₹30</p>
+        <button onclick="addToCart('Idli', 30)">Add to Order</button>
+      </div>
+      <div class="food-card">
+        <img src="https://via.placeholder.com/200x120?text=Dosa" alt="Dosa" />
+        <h3>Dosa</h3>
+        <p>₹50</p>
+        <button onclick="addToCart('Dosa', 50)">Add to Order</button>
+      </div>
+      <div class="food-card">
+        <img src="https://via.placeholder.com/200x120?text=Meals" alt="Meals" />
+        <h3>Meals</h3>
+        <p>₹80</p>
+        <button onclick="addToCart('Meals', 80)">Add to Order</button>
+      </div>
+      <div class="food-card">
+        <img src="https://via.placeholder.com/200x120?text=Tea" alt="Tea" />
+        <h3>Tea</h3>
+        <p>₹15</p>
+        <button onclick="addToCart('Tea', 15)">Add to Order</button>
+      </div>
+      <div class="food-card">
+        <img src="https://via.placeholder.com/200x120?text=Coffee" alt="Coffee" />
+        <h3>Coffee</h3>
+        <p>₹20</p>
+        <button onclick="addToCart('Coffee', 20)">Add to Order</button>
+      </div>
+      <div class="food-card">
+        <img src="https://via.placeholder.com/200x120?text=Juice" alt="Juice" />
+        <h3>Juice</h3>
+        <p>₹40</p>
+        <button onclick="addToCart('Juice', 40)">Add to Order</button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="success" onclick="showPage('page2')">Go to Food Order</button>
+    </div>
+  </section>
+
+  <!-- Page 2: Food Order (Cart) -->
+  <section id="page2" class="page">
+    <h2>Food Order – Your Cart</h2>
+    <p>Review your selected items. You can remove items if needed.</p>
+
+    <div class="order-summary">
+      <table id="cartTable">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Price (₹)</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="cartBody">
+          <!-- Cart items will be added here -->
+        </tbody>
+      </table>
+      <div style="text-align: right; font-weight: bold;">
+        Total: ₹<span id="cartTotal">0</span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="secondary" onclick="showPage('page1')">Back to Menu</button>
+      <button class="success" onclick="showPage('page3')">Proceed to Customer Details</button>
+    </div>
+  </section>
+
+  <!-- Page 3: Customer Details -->
+  <section id="page3" class="page">
+    <h2>Customer Details</h2>
+    <p>Fill in your details to continue with the order.</p>
+
+    <form id="customerForm" onsubmit="event.preventDefault(); saveCustomer(); showPage('page4');">
+      <div>
+        <label for="name">Full Name</label>
+        <input type="text" id="name" required />
+      </div>
+      <div>
+        <label for="dept">Department / Class</label>
+        <input type="text" id="dept" required />
+      </div>
+      <div>
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" required />
+      </div>
+      <div>
+        <label for="table">Table / Seat No (optional)</label>
+        <input type="text" id="table" />
+      </div>
+      <div>
+        <label for="notes">Special Notes (optional)</label>
+        <textarea id="notes" rows="3"></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="secondary" onclick="showPage('page2')">Back to Food Order</button>
+        <button type="submit" class="success">Next: Confirm Order</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Page 4: Confirm Order -->
+  <section id="page4" class="page">
+    <h2>Confirm Order</h2>
+    <p>Please review your order and customer details before confirming.</p>
+
+    <div class="order-summary">
+      <h3>Customer Details</h3>
+      <p><strong>Name:</strong> <span id="confName"></span></p>
+      <p><strong>Department:</strong> <span id="confDept"></span></p>
+      <p><strong>Phone:</strong> <span id="confPhone"></span></p>
+      <p><strong>Table/Seat:</strong> <span id="confTable"></span></p>
+      <p><strong>Notes:</strong> <span id="confNotes"></span></p>
+
+      <h3>Order Items</h3>
+      <table id="confirmTable">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Price (₹)</th>
+          </tr>
+        </thead>
+        <tbody id="confirmBody">
+          <!-- Filled by JS -->
+        </tbody>
+      </table>
+      <div style="text-align: right; font-weight: bold;">
+        Total: ₹<span id="confirmTotal">0</span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="secondary" onclick="showPage('page3')">Back to Customer Details</button>
+      <button class="success" onclick="placeOrder()">Confirm & Place Order</button>
+    </div>
+  </section>
+
+  <!-- Page 5: Tracking -->
+  <section id="page5" class="page">
+    <h2>Order Tracking</h2>
+    <p>Track the status of your order here.</p>
+
+    <div class="status-box" id="noOrderBox">
+      <p>No active order found. Please place an order from Page 4.</p>
+    </div>
+
+    <div class="status-box" id="orderStatusBox" style="display: none;">
+      <h3>Order ID: <span id="orderId"></span></h3>
+      <p>Status: <strong id="orderStatus">Order Placed</strong></p>
+
+      <div class="status-steps">
+        <ol>
+          <li>Order Placed</li>
+          <li>Preparing</li>
+          <li>Ready for Pickup / Being Served</li>
+          <li>Completed</li>
+        </ol>
+        <p><small>(This is a demo. In a real app, status would update automatically.)</small></p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="secondary" onclick="showPage('page1')">Start New Order</button>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // Simple in-memory cart and customer data
+  let cart = [];
+  let customer = {};
+  let currentOrder = null;
+
+  function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+
+    if (pageId === 'page2') renderCart();
+    if (pageId === 'page4') renderConfirm();
+    if (pageId === 'page5') renderTracking();
+  }
+
+  function addToCart(name, price) {
+    cart.push({ name, price });
+    alert(name + ' added to your order.');
+  }
+
+  function removeFromCart(index) {
+    cart.splice(index, 1);
+    renderCart();
+  }
+
+  function renderCart() {
+    const tbody = document.getElementById('cartBody');
+    tbody.innerHTML = '';
+    let total = 0;
+
+    cart.forEach((item, idx) => {
+      total += item.price;
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${item.name}</td>
+        <td>${item.price}</td>
+        <td><button onclick="removeFromCart(${idx})">Remove</button></td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    document.getElementById('cartTotal').textContent = total;
+  }
+
+  function saveCustomer() {
+    customer = {
+      name: document.getElementById('name').value.trim(),
+      dept: document.getElementById('dept').value.trim(),
+      phone: document.getElementById('phone').value.trim(),
+      table: document.getElementById('table').value.trim(),
+      notes: document.getElementById('notes').value.trim()
+    };
+  }
+
+  function renderConfirm() {
+    document.getElementById('confName').textContent = customer.name || '-';
+    document.getElementById('confDept').textContent = customer.dept || '-';
+    document.getElementById('confPhone').textContent = customer.phone || '-';
+    document.getElementById('confTable').textContent = customer.table || '-';
+    document.getElementById('confNotes').textContent = customer.notes || '-';
+
+    const tbody = document.getElementById('confirmBody');
+    tbody.innerHTML = '';
+    let total = 0;
+
+    cart.forEach(item => {
+      total += item.price;
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${item.name}</td>
+        <td>${item.price}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    document.getElementById('confirmTotal').textContent = total;
+  }
+
+  function placeOrder() {
+    if (cart.length === 0) {
+      alert('Your cart is empty. Please add some items first.');
+      showPage('page2');
+      return;
+    }
+    if (!customer.name || !customer.dept || !customer.phone) {
+      alert('Please fill all required customer details.');
+      showPage('page3');
+      return;
+    }
+
+    const orderId = 'ORD-' + Math.floor(100000 + Math.random() * 900000);
+    currentOrder = {
+      id: orderId,
+      items: [...cart],
+      customer: { ...customer },
+      status: 'Order Placed'
+    };
+
+    alert('Order placed successfully! Order ID: ' + orderId);
+    cart = [];
+    showPage('page5');
+  }
+
+  function renderTracking() {
+    const noBox = document.getElementById('noOrderBox');
+    const statusBox = document.getElementById('orderStatusBox');
+
+    if (!currentOrder) {
+      noBox.style.display = 'block';
+      statusBox.style.display = 'none';
+      return;
+    }
+
+    noBox.style.display = 'none';
+    statusBox.style.display = 'block';
+
+    document.getElementById('orderId').textContent = currentOrder.id;
+    document.getElementById('orderStatus').textContent = currentOrder.status;
+
+    // Demo: auto-advance status after a few seconds
+    setTimeout(() => {
+      if (currentOrder && currentOrder.status === 'Order Placed') {
+        currentOrder.status = 'Preparing';
+        document.getElementById('orderStatus').textContent = currentOrder.status;
+      }
+    }, 4000);
+
+    setTimeout(() => {
+      if (currentOrder && currentOrder.status === 'Preparing') {
+        currentOrder.status = 'Ready for Pickup / Being Served';
+        document.getElementById('orderStatus').textContent = currentOrder.status;
+      }
+    }, 8000);
+
+    setTimeout(() => {
+      if (currentOrder && currentOrder.status === 'Ready for Pickup / Being Served') {
+        currentOrder.status = 'Completed';
+        document.getElementById('orderStatus').textContent = currentOrder.status;
+      }
+    }, 12000);
+  }
+</script>
+
+</body>
+</html>
